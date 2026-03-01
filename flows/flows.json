@@ -1,0 +1,426 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "9183ba80e2d74fde",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Temp Trigger",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 480,
+        "y": 360,
+        "wires": [
+            [
+                "d14689fa07f4fd8e"
+            ]
+        ]
+    },
+    {
+        "id": "d14689fa07f4fd8e",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Random Temperature",
+        "func": "msg.payload = Math.floor(Math.random() * 10) + 25;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 360,
+        "wires": [
+            [
+                "81b94ad8e278488b"
+            ]
+        ]
+    },
+    {
+        "id": "b346a3f8d6fc77a7",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "Wildcard Subscriber",
+        "topic": "campus/blockA/#",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9988eb3c2960f1b5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 470,
+        "y": 500,
+        "wires": [
+            [
+                "d59f641263436e2d",
+                "2c0717d4e20f816b"
+            ]
+        ]
+    },
+    {
+        "id": "d59f641263436e2d",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "d8564c9f7663fca0",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Humidity Trigger",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 490,
+        "y": 640,
+        "wires": [
+            [
+                "99e84f9fba567f5c"
+            ]
+        ]
+    },
+    {
+        "id": "99e84f9fba567f5c",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Random Humidity",
+        "func": "msg.payload = Math.floor(Math.random() * 20) + 50;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 640,
+        "wires": [
+            [
+                "50cd5408e7c54f5e"
+            ]
+        ]
+    },
+    {
+        "id": "50cd5408e7c54f5e",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "Humidity Publisher",
+        "topic": "campus/blockA/humidity",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9988eb3c2960f1b5",
+        "x": 990,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "521e11597aa61a6a",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Status Trigger",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "online",
+        "payloadType": "str",
+        "x": 430,
+        "y": 840,
+        "wires": [
+            [
+                "1ae0a2206787a293"
+            ]
+        ]
+    },
+    {
+        "id": "1ae0a2206787a293",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "Status Publisher",
+        "topic": "campus/blockA/status",
+        "qos": "2",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9988eb3c2960f1b5",
+        "x": 640,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "2c0717d4e20f816b",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "campus/blockA/temperature",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "campus/blockA/humidity",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "campus/blockA/status",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 3,
+        "x": 710,
+        "y": 520,
+        "wires": [
+            [
+                "d5e2572dc35e9e7e"
+            ],
+            [
+                "ecdc2089a0430a49"
+            ],
+            [
+                "9cb2f6d60daeb022"
+            ]
+        ]
+    },
+    {
+        "id": "d5e2572dc35e9e7e",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "22aada29393f401b",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 910,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "81b94ad8e278488b",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "Temp Publisher",
+        "topic": "campus/blockA/temperature",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9988eb3c2960f1b5",
+        "x": 960,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "ecdc2089a0430a49",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "22aada29393f401b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Humidity Over Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 930,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9cb2f6d60daeb022",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "22aada29393f401b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "System Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 920,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "9988eb3c2960f1b5",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "22aada29393f401b",
+        "type": "ui_group",
+        "name": "Block A",
+        "tab": "4e04dfe22f5c56dc",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4e04dfe22f5c56dc",
+        "type": "ui_tab",
+        "name": "Campus Monitoring",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d4f61e0da9e48c60",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
